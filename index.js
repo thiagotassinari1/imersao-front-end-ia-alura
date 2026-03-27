@@ -66,3 +66,48 @@ if (preferredTheme === 'light-mode') {
  * a função toggleTheme() é acionada para alternar entre os modos
  */
 themeToggle.addEventListener('click', toggleTheme);
+
+/**
+ * ===== FUNCIONALIDADE DE ARMAZENAMENTO DE PERFIL ATIVO =====
+ * Esta seção gerencia o armazenamento do perfil selecionado no localStorage
+ * para que possa ser exibido na página de catálogo
+ */
+
+// Seleciona todos os links de perfil
+const profileLinks = document.querySelectorAll('.profile');
+
+/**
+ * Adiciona event listener a cada perfil
+ * Quando o usuário clica em um perfil:
+ * 1. Obtém o nome e a imagem do perfil dos atributos data
+ * 2. Armazena essas informações no localStorage
+ * 3. Navega para a página de catálogo
+ */
+profileLinks.forEach(profile => {
+    profile.addEventListener('click', (event) => {
+        // Obtém o nome do perfil do atributo data-profile-name
+        const profileName = profile.getAttribute('data-profile-name');
+        
+        // Obtém a imagem do perfil do atributo data-profile-image
+        const profileImage = profile.getAttribute('data-profile-image');
+        
+        // Corrige caminho relativo para ser absoluto a partir da raiz (para funcionar do catálogo)
+        let profileImagePath = profileImage;
+        if (profileImage && !profileImage.startsWith('http') && !profileImage.startsWith('/')) {
+            profileImagePath = '/' + profileImage.replace(/^\/+/, '');
+        }
+
+        // Armazena as informações do perfil no localStorage em duas formas:
+        // 1) Objeto JSON em activeProfile
+        // 2) chaves individuais em perfilAtivoNome e perfilAtivoImagem (usado por catalogo/js/main.js)
+        localStorage.setItem('activeProfile', JSON.stringify({
+            name: profileName,
+            image: profileImagePath
+        }));
+        localStorage.setItem('perfilAtivoNome', profileName);
+        localStorage.setItem('perfilAtivoImagem', profileImagePath);
+        
+        // Opcional: exibe no console para confirmar o armazenamento
+        console.log('Perfil selecionado:', { name: profileName, image: profileImage });
+    });
+});

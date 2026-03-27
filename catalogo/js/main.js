@@ -2,15 +2,24 @@ import { categories } from './data.js';
 import { createCarousel } from './components/Carousel.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const nomePerfil = localStorage.getItem('perfilAtivoNome');
-    const imagemPerfil = localStorage.getItem('perfilAtivoImagem');
+    const activeProfile = JSON.parse(localStorage.getItem('activeProfile') || 'null');
+    const nomePerfil = activeProfile?.name || localStorage.getItem('perfilAtivoNome');
+    const imagemPerfil = activeProfile?.image || localStorage.getItem('perfilAtivoImagem');
 
-    if (nomePerfil && imagemPerfil) {
+    if (nomePerfil || imagemPerfil) {
         const kidsLink = document.querySelector('.kids-link');
         const profileIcon = document.querySelector('.profile-icon');
         
-        if (kidsLink) kidsLink.textContent = nomePerfil;
-        if (profileIcon) profileIcon.src = imagemPerfil;
+        if (kidsLink && nomePerfil) kidsLink.textContent = nomePerfil;
+        if (profileIcon && imagemPerfil) {
+            // Se a imagem foi salva com caminho absoluto, usa diretamente;
+            // se ainda for relativo, tenta transformar para raiz.
+            let imageSrc = imagemPerfil;
+            if (!imageSrc.startsWith('http') && !imageSrc.startsWith('/')) {
+                imageSrc = '/' + imageSrc.replace(/^\/+/, '');
+            }
+            profileIcon.src = imageSrc;
+        }
     }
 
     const container = document.getElementById('main-content');
