@@ -1,0 +1,223 @@
+/* Reset básico */
+* {
+    /* Remove margens padrão dos elementos */
+    margin: 0;
+    /* Remove padding padrão dos elementos */
+    padding: 0;
+    /* box-sizing: border-box faz o padding/border fazer parte da largura total */
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    background-color: #000;  /* Fundo preto para dark mode (padrão) */
+    color: #fff;              /* Texto branco para dark mode */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    height: 100dvh;           /* Altura do viewport dinâmica */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Transições suaves entre dark e light mode (300ms) */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* LIGHT MODE - Classe aplicada ao body quando modo claro está ativo */
+body.light-mode {
+    background-color: #f5f5f5;  /* Fundo cinza claro para light mode */
+    color: #000;                /* Texto preto para light mode */
+    /* A transição do CSS anima suavemente entre os dois estados */
+}
+
+/* ===== BOTÃO DE ALTERNÂNCIA DE TEMA (TOGGLE BUTTON) ===== */
+
+/* Estilos base do botão toggle - DARK MODE (padrão) */
+.theme-toggle {
+    position: fixed;           /* Fixo na tela, não se move com scroll */
+    top: 20px;                /* Distância de 20px do topo */
+    right: 20px;              /* Distância de 20px da direita */
+    background: rgba(255, 255, 255, 0.2);  /* Fundo branco semi-transparente para dark mode */
+    border: 2px solid #fff;    /* Borda branca em dark mode */
+    color: #fff;               /* Ícone (texto) branco em dark mode */
+    width: 50px;               /* Tamanho: 50x50 pixels (quadrado) */
+    height: 50px;
+    border-radius: 50%;        /* Torna o quadrado em círculo perfeito */
+    cursor: pointer;           /* Mostra que é clicável */
+    font-size: 1.5rem;         /* Tamanho do ícone (🌙 ou ☀️) */
+    display: flex;             /* Usa flexbox para centralizar o ícone */
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;  /* Anima todas as mudanças de propriedade suavemente */
+    z-index: 1000;             /* Fica no topo de todos os elementos */
+}
+
+/* Efeito ao passar o mouse (hover) - DARK MODE */
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);  /* Aumenta a opacidade de 0.2 para 0.3 */
+    transform: scale(1.1);                  /* Cresce o botão em 10% */
+}
+
+/* Estilos do botão toggle em LIGHT MODE */
+body.light-mode .theme-toggle {
+    background: rgba(0, 0, 0, 0.2);  /* Fundo preto semi-transparente para light mode */
+    border-color: #000;              /* Borda preta em light mode */
+    color: #000;                     /* Ícone preto em light mode */
+}
+
+/* Efeito hover do botão em LIGHT MODE */
+body.light-mode .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.3);  /* Aumenta a opacidade do fundo preto */
+    /* o transform scale já está herdado da regra de hover anterior */
+}
+
+/* Main container */
+main {
+    text-align: center;  /* Centraliza todo o conteúdo horizontalmente */
+    max-width: 1200px;   /* Largura máxima do container */
+    padding: 20px;       /* Espaçamento interno */
+}
+
+/* Título */
+h1 {
+    font-size: 3rem;         /* Tamanho grande do título */
+    margin-bottom: 2rem;     /* Espaço abaixo do título */
+    font-weight: 300;        /* Fonte fina/leve para um look moderno */
+}
+
+/* Seção de perfis */
+section {
+    margin-top: 2rem;  /* Espaçamento superior */
+}
+
+/* Navegação de perfis */
+.profiles ul {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Item de lista dos perfis */
+.profiles li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Link do perfil */
+.profile {
+    text-decoration: none;     /* Remove o sublinhado padrão dos links */
+    color: #fff;               /* O texto herda a cor do body (muda com o tema) */
+    transition: transform 0.3s ease;  /* Transição suave para o efeito de zoom */
+    display: block;            /* Garante que o link ocupe o espaço todo */
+}
+
+/* Efeito ao passar o mouse no link do perfil */
+.profile:hover {
+    transform: scale(1.1);  /* Aumenta o tamanho em 10% */
+}
+
+/* Figura do perfil */
+figure {
+    display: flex;             /* Usa flexbox para layout */
+    flex-direction: column;    /* Coloca a imagem e legenda em coluna (vertical) */
+    align-items: center;       /* Centraliza a imagem e legenda horizontalmente */
+}
+
+/* ===== ESTILO DAS IMAGENS DE PERFIL COM ADAPTAÇÃO AO TEMA ===== */
+
+/* Estilos base das imagens de perfil */
+img {
+    width: 150px;                          /* Tamanho 150x150 pixels */
+    height: 150px;
+    object-fit: cover;                     /* Garante que a imagem encaixe bem no contenedor */
+    border: 3px solid transparent;         /* Borda inicial transparente (fica visível no hover) */
+    transition: border-color 0.3s ease;    /* Transição suave para o efeito hover */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);  /* Sombra subtle em dark mode */
+}
+
+/* Adaptação da sombra da imagem em LIGHT MODE */
+/* Em light mode, a sombra usa preto opaco em vez de branco */
+/* Isso mantém a profundidade visual em ambos os temas */
+body.light-mode img {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Efeito hover do link do perfil - Altera a borda da imagem */
+.profile:hover img {
+    border-color: #e50914;  /* Vermelho Netflix aparece ao passar o mouse */
+}
+
+/* Efeito hover em LIGHT MODE */
+/* A borda vermelha funciona em ambos os temas para destaque visual consistente */
+body.light-mode .profile:hover img {
+    border-color: #e50914;  /* Mesma cor vermelha em light mode para consistência */
+}
+
+/* Legenda do perfil */
+figcaption {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 400;
+    transition: color 0.3s ease;  /* Transição suave da cor do texto */
+    color: #fff;  /* Texto branco em dark mode */
+}
+
+/* Legenda do perfil em LIGHT MODE */
+body.light-mode figcaption {
+    color: #000;  /* Texto preto em light mode para legibilidade */
+}
+
+/* ===== RESPONSIVIDADE - Diferentes tamanhos de tela ===== */
+
+/* Telas GRANDES/TABLETS (até 1024px) */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .profiles ul {
+        gap: 1.5rem;  /* Reduz o espaço entre perfis */
+    }
+    img {
+        width: 140px;  /* Reduz o tamanho das imagens */
+        height: 140px;
+    }
+}
+
+/* Telas MÉDIAS (até 768px) */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;  /* Fonte menor */
+    }
+    .profiles ul {
+        gap: 1rem;  /* Espaçamento reduzido */
+    }
+    img {
+        width: 120px;  /* Imagens ainda menores */
+        height: 120px;
+    }
+}
+
+/* Telas PEQUENAS/MOBILE (até 480px) */
+@media (max-width: 480px) {
+    main {
+        padding: 10px;  /* Padding menor */
+    }
+    h1 {
+        font-size: 1.5rem;  /* Título bem menor */
+        margin-bottom: 1.5rem;
+    }
+    .profiles ul {
+        gap: 0.5rem;         /* Espaço muito reduzido */
+        flex-direction: column;  /* Coloca os perfis em coluna (um em cima do outro) */
+        align-items: center;  /* Centraliza na coluna */
+    }
+    img {
+        width: 100px;  /* Imagens bem compactas */
+        height: 100px;
+    }
+    figcaption {
+        font-size: 1rem;  /* Legenda menor */
+    }
+}
